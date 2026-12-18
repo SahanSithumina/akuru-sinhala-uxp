@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akuru</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main>
+  <header class="row">
+    <img class="brand" src="assets/brand.png" alt="">
+    <div><h1>Akuru</h1><div class="tag">SINHALA TYPE TOOL</div></div>
+    <button class="iconbtn" id="help" title="Typing guide" aria-label="Typing guide">?</button>
+  </header>
+  <div class="row heading">
+    <div><h2>Sinhala typing</h2><p>Type or paste your text below.</p></div>
+    <button id="convert" class="solid"><svg viewBox="0 0 24 24"><path d="M4 7a9 9 0 0 1 15 0l2 3m0-6v6h-6M20 17a9 9 0 0 1-15 0l-2-3m0 6v-6h6"/></svg>Convert</button>
+  </div>
+  <div class="row line">
+    <label for="input">INPUT</label>
+    <div class="switch row" aria-label="Input keyboard" role="group">
+      <button data-mode="singlish" aria-pressed="true">Singlish</button>
+      <button data-mode="unicode" aria-pressed="false" title="Sinhala Unicode input">Iskoola Pota</button>
+    </div>
+  </div>
+  <div class="field">
+    <textarea id="input" placeholder="sinhala akuru" spellcheck="false" autocomplete="off" rows="2"></textarea>
+    <div class="row tools"><span id="tip">Type Singlish or paste Sinhala</span><button id="clear">×&nbsp; Clear</button></div>
+  </div>
+  <div class="tiles" id="tiles" aria-label="Quick characters"></div>
+  <div class="row line output-title">
+    <label for="preview">LIVE PREVIEW</label>
+    <span id="state" role="status"></span>
+  </div>
+  <div class="field result">
+    <textarea id="preview" class="fm" wrap="soft" readonly spellcheck="false" rows="2" aria-label="Converted output"></textarea>
+    <div class="row tools">
+      <span id="fontName">FM Malithi</span>
+      <button id="copy" title="Copy the selection or all converted text"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></svg><span id="copyLabel">Copy</span></button>
+    </div>
+  </div>
+  <div class="formats" role="group" aria-label="Output format">
+    <button data-family="FM" aria-pressed="true">FM Fonts</button>
+    <button data-family="ISI" aria-pressed="false">ISI Fonts</button>
+  </div>
+  <div class="actions">
+    <button id="current" title="Insert at the Type cursor or update the selected layer"><svg viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16m-4 0h8"/></svg>Update current</button>
+    <button id="new" title="Create editable text using the current font"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>New text layer</button>
+  </div>
+  <div id="notice" role="status"></div>
+  <footer class="row">
+    <span class="credit">By <img src="assets/credit.png" alt="Mr. Graphic"></span>
+    <span class="offline"><i></i>Runs locally in Photoshop</span>
+  </footer>
+</main>
+<dialog id="choose" aria-labelledby="chooseTitle">
+  <div class="row"><h2 id="chooseTitle">Update current text</h2><button class="close iconbtn" aria-label="Close">×</button></div>
+  <p>Replace all text in the selected layer with the full conversion? To insert at a cursor instead, cancel and click in the text with the Type tool.</p>
+  <button class="close">Cancel</button>
+  <button id="replace" class="solid">Replace entire layer</button>
+</dialog>
+<dialog id="picker" aria-labelledby="glyphTitle">
+  <div class="row"><h2 id="glyphTitle">Sinhala glyphs</h2><button class="close iconbtn" aria-label="Close picker">×</button></div>
+  <p>Choose a glyph to pin it to your shortcuts.</p>
+  <div id="glyphs"></div>
+  <form class="row" id="customForm"><input id="custom" aria-label="Custom glyph or phrase" maxlength="64" placeholder="Paste a glyph or short phrase"><button class="solid">Pin</button></form>
+  <button id="restore">Restore the five original letters</button>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle">Typing guide</h2><button class="close iconbtn" aria-label="Close guide">×</button></div>
+  <p>Choose Singlish to type phonetically. For exact spelling, select Iskoola Pota and type or paste Unicode.</p>
+  <div class="examples" id="examples"></div>
+  <p>Akuru uses compatible FM and ISI fonts installed in Windows. If no match is available, the preview shows Unicode. Copy and layer actions still use the selected FM or ISI format. Restart Photoshop after installing a font.</p>
+  <p>Use the red × to remove a shortcut. The + picker pins new ones. Click a pinned character to insert it at the cursor.</p>
+  <p>Put the Type cursor inside Photoshop text or highlight a word. Enter your text here, then click Update current. This uses the clipboard and sends the selected preview text or the full preview.</p>
+  <p>For a whole-layer change, finish the Type edit and select a text layer. Use Update current → Replace entire layer. New text layer makes a separate editable layer. Both use the full conversion. Select a matching font in Photoshop.</p>
+</dialog>
+<script src="singlish.js"></script>
+<script src="legacy.js"></script>
+<script src="events.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

@@ -6,3 +6,24 @@ node_modules/
 Thumbs.db
 *.log
 .vscode/
+tmp/
+build/
+.rnd
+*.p12
+*.pfx
+*.pem
+*.key
+*.exe
+*.dll
+*.zxp
+*.ccx
+*.zip
+*.ttf
+*.otf
+*.woff*
+*.psb
+*.psd
+/Design UI/
+/Project/
+/akuru-sinhala-uxp/
+/Akuru-Windows/Akuru-*.png

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="lk.mrgraphic.akuru" ExtensionBundleName="Akuru" ExtensionBundleVersion="1.5.0">
+  <ExtensionList>
+    <Extension Id="lk.mrgraphic.akuru.panel" Version="1.5.0"/>
+    <Extension Id="lk.mrgraphic.akuru.events" Version="1.5.0"/>
+  </ExtensionList>
+  <ExecutionEnvironment>
+    <HostList>
+      <Host Name="PHXS" Version="[21.0,99.9]"/>
+      <Host Name="PHSP" Version="[21.0,99.9]"/>
+    </HostList>
+    <LocaleList><Locale Code="All"/></LocaleList>
+    <RequiredRuntimeList><RequiredRuntime Name="CSXS" Version="9.0"/></RequiredRuntimeList>
+  </ExecutionEnvironment>
+  <DispatchInfoList>
+    <Extension Id="lk.mrgraphic.akuru.panel">
+      <DispatchInfo>
+        <Resources>
+          <MainPath>./index.html</MainPath>
+          <ScriptPath>./host.jsx</ScriptPath>
+        </Resources>
+        <Lifecycle>
+          <AutoVisible>true</AutoVisible>
+        </Lifecycle>
+        <UI>
+          <Type>Panel</Type>
+          <Menu>Akuru</Menu>
+          <Geometry>
+            <Size><Height>658</Height><Width>360</Width></Size>
+            <MinSize><Height>320</Height><Width>252</Width></MinSize>
+            <MaxSize><Height>7680</Height><Width>7680</Width></MaxSize>
+          </Geometry>
+          <Icons>
+            <Icon Type="Normal">./assets/panel.png</Icon>
+            <Icon Type="RollOver">./assets/panel.png</Icon>
+            <Icon Type="DarkNormal">./assets/panel.png</Icon>
+            <Icon Type="DarkRollOver">./assets/panel.png</Icon>
+          </Icons>
+        </UI>
+      </DispatchInfo>
+    </Extension>
+    <Extension Id="lk.mrgraphic.akuru.events">
+      <DispatchInfo>
+        <Resources><MainPath>./events.html</MainPath></Resources>
+        <Lifecycle>
+          <AutoVisible>false</AutoVisible>
+          <StartOn><Event>applicationActivate</Event><Event>com.adobe.csxs.events.ApplicationActivate</Event></StartOn>
+        </Lifecycle>
+        <UI><Type>Custom</Type><Geometry><Size><Height>1</Height><Width>1</Width></Size></Geometry></UI>
+      </DispatchInfo>
+    </Extension>
+  </DispatchInfoList>
+</ExtensionManifest>

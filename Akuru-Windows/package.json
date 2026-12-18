@@ -1,0 +1,13 @@
+{
+  "name": "akuru-photoshop-windows",
+  "version": "1.5.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/conversion.cjs && node tests/ui.cjs && node tests/fonts.cjs",
+    "perf": "node tests/perf.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
