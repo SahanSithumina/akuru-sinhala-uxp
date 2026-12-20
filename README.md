@@ -4,9 +4,11 @@
 
 Type **Singlish** or paste **Sinhala Unicode** directly into a dockable Photoshop panel. Preview the result, choose **FM Fonts** or **ISI Fonts** and insert it at the Type cursor. Conversion works offline.
 
-**[Download Akuru 1.5.0 for Windows x64](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.0/Akuru-Setup.exe)** · [ZIP with guide](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.0/Akuru-1.5.0-Windows.zip) · [Checksums](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.0/SHA256SUMS.txt) · [Release notes](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.0)
+**[Download Akuru 1.5.1 for Windows x64](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Setup.exe)** · [ZIP with guide](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-1.5.1-Windows.zip) · [Checksums](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/SHA256SUMS.txt) · [Release notes](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.1)
 
 [PDF guide](output/pdf/Akuru-Guide.pdf) · [Typing reference and troubleshooting](Akuru-Windows/README.md) · [Build from source](CONTRIBUTING.md)
+
+**Version 1.5.1** moves draft updates off the input thread to prevent a freeze when Photoshop pauses reading them. The fix passed isolated tests. Live verification in Photoshop is pending.
 
 ## Get started
 

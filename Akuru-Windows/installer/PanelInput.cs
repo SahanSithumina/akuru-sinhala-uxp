@@ -10,7 +10,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("Akuru Panel Input")]
 [assembly: AssemblyProduct("Akuru Sinhala Type Tool")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.5.1.0")]
 
 internal sealed class PanelInput : Form {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -202,8 +202,40 @@ internal sealed class PanelInput : Form {
         attempts++;
         Output("@path:"+Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(exchange))+"!@ready!");
     }
+    // CEP may stop draining stdout during a canvas edit. Never hold up the
+    // dock's message pump or its focus changes waiting for a pipe write.
+    // Drafts are complete snapshots, so keep only the newest pending draft.
+    static readonly object sendGate=new object();
+    static readonly System.Collections.Generic.Queue<string> controls=new System.Collections.Generic.Queue<string>();
     static readonly StreamWriter output=new StreamWriter(Console.OpenStandardOutput(),new System.Text.UTF8Encoding(false)){AutoFlush=true};
-    static void Output(string s){try{output.WriteLine(s);}catch(IOException){}}
+    static string latest;
+    static bool writing,broken;
+    static void Output(string s){
+        lock(sendGate){
+            if(broken)return;
+            if(s.StartsWith("@sync",StringComparison.Ordinal))latest=s;
+            else controls.Enqueue(s);
+            if(writing)return;
+            writing=true;
+        }
+        System.Threading.ThreadPool.QueueUserWorkItem(Drain);
+    }
+    static void Drain(object unused){
+        while(true){
+            string line;
+            lock(sendGate){
+                if(controls.Count!=0)line=controls.Dequeue();
+                else if(latest!=null){line=latest;latest=null;}
+                else{writing=false;return;}
+            }
+            try{output.WriteLine(line);}
+            catch(IOException){
+                // The encrypted handoff can still carry drafts if CEP loses stdout.
+                lock(sendGate){broken=true;writing=false;controls.Clear();latest=null;}
+                return;
+            }
+        }
+    }
     protected override bool ShowWithoutActivation{get{return true;}}
     bool Fresh(){return heartbeat.ElapsedMilliseconds<900 && rect.Width>=150 && rect.Height>=100;}
     void SendState(){

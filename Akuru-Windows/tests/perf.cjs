@@ -18,6 +18,8 @@ body=replace(body,/string cache=Path.Combine\([^;]*;/,'string cache=Path.Combine
 body=replace(body,"loaded=true;",'loaded=true;Output("@shown!");');
 body=replace(body,/    bool Anchored\(\)\{[\s\S]*?\n    \}/,"    bool Anchored(){return true;}");
 body=replace(body,'if(line==null || line=="close")',""
+  + 'if(line=="flood"){for(int i=0;i<1024;i++)Output("@sync"+i+":"+new string((char)65,2048)+"!");return;}\n        '
+  + 'if(line=="probe"){File.WriteAllText(Path.Combine(dir,"probe.txt"),"responsive");return;}\n        '
   + 'if(line=="sample"){long ws=Process.GetCurrentProcess().WorkingSet64;long pm=Process.GetCurrentProcess().PrivateMemorySize64;'
   + 'foreach(var item in view.CoreWebView2.Environment.GetProcessInfos()){try{using(var p=Process.GetProcessById(item.ProcessId)){ws+=p.WorkingSet64;pm+=p.PrivateMemorySize64;}}catch(ArgumentException){}}'
   + 'Output("@sample:"+ws+":"+pm+"!");return;}\n        if(line==null || line=="close")');
@@ -80,4 +82,32 @@ async function run(round){
   }
  }finally{clearInterval(timer);if(!exited)write("close");await exit;}
 }
-(async()=>{for(let i=1;i<=(modern?4:3);i++){await run(i);await sleep(650);}})().catch(e=>{console.error(e);process.exitCode=1});
+// Simulate CEP pausing reads while the canvas regains keyboard focus. The
+// UI must keep processing commands even with a full return pipe.
+async function stalledReader(){
+ const marker=path.join(folder,"probe.txt");
+ fs.rmSync(marker,{force:true});
+ const child=spawn(exe,["dock"],{windowsHide:true});
+ const exit=new Promise(resolve=>child.once("exit",resolve));
+ child.stdin.on("error",()=>{});
+ try{
+   await new Promise((resolve,reject)=>{
+     child.once("error",reject);
+     child.stdout.once("data",()=>{child.stdout.pause();resolve()});
+     child.once("exit",()=>reject(new Error("No handshake")));
+   });
+   const start=performance.now();
+   child.stdin.write("flood\nprobe\n");
+   while(!fs.existsSync(marker)&&performance.now()-start<2500)await sleep(20);
+   assert.ok(fs.existsSync(marker),"Input thread froze when the return pipe filled");
+   console.log("Input responsive with stalled reader in ms",Math.round(performance.now()-start));
+ }finally{
+   child.stdout.resume();
+   child.stdin.end("close\n");
+   const timer=setTimeout(()=>child.kill(),4000);
+   await exit;clearTimeout(timer);
+ }
+}
+(async()=>{await stalledReader();if(process.argv.includes("--stall-only"))return;
+ for(let i=1;i<=(modern?4:3);i++){await run(i);await sleep(650);}
+})().catch(e=>{console.error(e);process.exitCode=1});

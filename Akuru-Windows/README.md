@@ -1,6 +1,6 @@
 ![Akuru Sinhala Type Tool for Windows and Mr.Graphic](../docs/akuru-mrgraphic.png)
 
-# Akuru 1.5.0 for Windows
+# Akuru 1.5.1 for Windows
 
 **Developed by M. Sahan Sithumina** · [GitHub](https://github.com/SahanSithumina) · [LinkedIn](https://www.linkedin.com/in/sahan-sithumina-6202903a8/)
 
@@ -12,7 +12,7 @@ Type Singlish or paste Sinhala Unicode, choose FM or ISI output, and insert the 
 
 ### Install and open Akuru
 
-1. Save your work and close Photoshop and any older Akuru editor. Download and run **[Akuru-Setup.exe](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.0/Akuru-Setup.exe)** and choose **Install Akuru**. Setup installs the panel for your Windows account.
+1. Save your work and close Photoshop and any older Akuru editor. Download and run **[Akuru-Setup.exe](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Setup.exe)** and choose **Install Akuru**. Setup installs the panel for your Windows account.
 2. Start Photoshop. Click the **අ** icon or choose **Window → Extensions (Legacy) → Akuru**. In Photoshop 2020, look under **Extensions**.
 3. Dock Akuru beside Character or Glyphs. Drag the edge to resize it. Collapse it to keep only the icon visible.
 
@@ -49,7 +49,7 @@ Finish the active Type edit first. Select one editable text layer and choose **U
 
 ### If the text does not appear
 
-**Update current** uses the Windows clipboard and replaces its contents. If only the copy succeeded, check the canvas before pressing **Ctrl+V** at the intended cursor. If the green status is missing, finish the edit, open Akuru and click back into the text with the Type tool.
+After switching apps, check that the intended words are still highlighted before replacing them. **Update current** uses the Windows clipboard and replaces its contents. If only the copy succeeded, check the canvas before pressing **Ctrl+V** at the intended cursor. If the green status is missing, finish the edit, open Akuru and click back into the text with the Type tool.
 
 ## Singlish reference
 
@@ -98,7 +98,7 @@ Local process pipes synchronize drafts, selections and shortcuts. If Photoshop d
 
 ### Verification and source
 
-The dock was tested on Photoshop 24.2 with one display at 125% scaling. Other versions and mixed display scales remain untested. Browser tests simulate Adobe and WebView2 connections at widths of 252 to 600 px. They cover both previews, long text, scrolling, copy, cursor insertion, reconnecting and saved shortcuts. Conversion tests cover 1,377 normalized consonant and mark combinations plus phrases. Isolated installer tests cover installation, repair, file comparison and removal.
+Version 1.5.1 sends drafts in the background so a pause in Photoshop’s reads cannot block Akuru’s input thread. It keeps the editor active during nested tool changes. Isolated tests covered a stalled reader, repeated spaces, focus changes, font previews, reconnects, installation and 1,377 consonant and mark combinations. Earlier builds ran in Photoshop 24.2. Live verification of this fix is pending.
 
 The installer targets `%APPDATA%\Adobe\CEP\extensions\lk.mrgraphic.akuru`. In the [MIT source](https://github.com/SahanSithumina/akuru-sinhala-uxp), open `Akuru-Windows`. Run `npm ci` and `npm test` with Node.js and Edge. After building, run `npm run perf` for three hidden input connections and one simulated memory-pressure run. Timings exclude Photoshop events and screen drawing.
 

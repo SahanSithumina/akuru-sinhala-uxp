@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.1](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.1) · 2026-12-20
+
+- Move draft writes to a background thread and keep only the latest pending draft when Photoshop pauses reads. This prevents a blocked write from freezing the editor.
+- Keep the Type session active while a temporary tool such as Hand takes and releases Space.
+- Add regression tests for a stalled reader, nested tool events and repeated spaces across focus changes.
+
+The hotfix passed isolated tests. The original freeze and partial text replacement after changing apps still need verification in a live Photoshop session.
+
 ## [1.5.0](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.0) · 2026-12-18
 
 First open-source Windows release.

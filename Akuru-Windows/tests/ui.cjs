@@ -77,6 +77,19 @@ const url=require("url").pathToFileURL(require("path").resolve("panel/index.html
  assert.equal(await page.isVisible('#choose'),false);
  await page.evaluate(()=>window.output("\u0000@sync1:"+btoa(JSON.stringify({text:"ganithaya",family:"FM",mode:"singlish",pinned:[],a:1,b:1,start:0,end:0,iy:0,y:0,top:0}))+"!\n"));
  assert.equal(await page.evaluate(()=>window.lastWrite),"ack 1\n");
+ // Keep one inline editor alive when a temporary Hand tool takes Space
+ // and releases it inside a Type session.
+ await page.evaluate(()=>{
+   window.nestedWrites=[];
+   const original=window.cep.process.stdin;
+   window.cep.process.stdin=(id,line)=>{window.nestedWrites.push(line.trim());return original(id,line);};
+   for(const [state,level] of [["enter",2],["exit",1]]){
+     window.tool({data:{eventData:{tool:{ID:"handTool"},state,level}}});
+   }
+ });
+ assert.equal(await page.isDisabled("#new"),true);
+ assert.deepEqual(await page.evaluate(()=>window.nestedWrites.filter(x=>x==="park"||x==="close")),[]);
+ assert.equal(await page.inputValue("#input"),"ganithaya");
  await tool("exit","txBx");assert.equal(await page.isDisabled("#new"),false);
  assert.equal(await page.inputValue("#input"),"ganithaya");
  assert.equal(await page.evaluate(()=>window.lastWrite),"park\n");
@@ -168,6 +181,17 @@ const url=require("url").pathToFileURL(require("path").resolve("panel/index.html
  assert.equal(await typing.evaluate(()=>JSON.parse(window.out.filter(s=>s.startsWith("sync:")).pop().slice(5)).text),"ganithaya");
  await typing.evaluate(()=>window.recv("sent"));await typing.mouse.move(0,0);
  await typing.screenshot({path:"build/QA-Akuru-cursor.png"});
+ // Returning to a draft after canvas focus must keep spaces editable and
+ // must never repeat the previous insertion.
+ await typing.locator("#input").focus();
+ await typing.keyboard.press("End");
+ for(let i=0;i<20;i++){
+   await typing.keyboard.press("Space");
+   await typing.locator("#input").blur();
+   await typing.locator("#input").focus();
+ }
+ assert.equal(await typing.inputValue("#input"),"ganithaya"+" ".repeat(20));
+ assert.equal(await typing.evaluate(()=>window.out.filter(s=>s.startsWith("insert:")).length),2);
  await typing.click(".add");
  await typing.evaluate(()=>window.recv("state:"+JSON.stringify({text:"sinhala akuru",family:"ISI",mode:"singlish",a:0,b:0,
    pinned:["ඳ","ඟ"],start:0,end:0,iy:0,y:0,top:0})));

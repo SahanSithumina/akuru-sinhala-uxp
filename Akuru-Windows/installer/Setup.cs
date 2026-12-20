@@ -9,7 +9,7 @@ using System.Xml;
 
 [assembly: AssemblyTitle("Akuru Setup")]
 [assembly: AssemblyProduct("Akuru Sinhala Type Tool")]
-[assembly: AssemblyVersion("1.5.0.0")]
+[assembly: AssemblyVersion("1.5.1.0")]
 
 internal static class Package {
     const string Id="lk.mrgraphic.akuru";
@@ -170,7 +170,7 @@ class Setup:Form {
         using(var image=Image.FromStream(stream)){pic.Image=new Bitmap(image);}
         pic.SizeMode=PictureBoxSizeMode.Zoom;pic.SetBounds(21,17,67,67);Controls.Add(pic);
         Write("Akuru",96,18,320,38,21,true).ForeColor=Color.FromArgb(85,199,255);
-        Write("SINHALA TYPE TOOL     /     1.5.0",99,57,330,22,9,false);
+        Write("SINHALA TYPE TOOL     /     1.5.1",99,57,330,22,9,false);
         Write("Install for Photoshop on Windows",28,103,450,28,14,true);
         Write("Installs the panel for this Windows account. Uses installed FM and ISI fonts or a Unicode preview. No fonts are installed or bundled.",29,143,443,70,10,false);
         status.SetBounds(29,218,444,58);status.Font=new Font("Segoe UI",10);

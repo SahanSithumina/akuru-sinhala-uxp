@@ -1,4 +1,4 @@
-# Privacy in Akuru 1.5.0
+# Privacy in Akuru 1.5.1
 
 Akuru converts text locally. The panel has no account, analytics, cloud transcription or remote font service. It checks known font names on your computer for previews. Photoshop, Windows and WebView2 have their own privacy settings.
 
