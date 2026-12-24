@@ -1,0 +1,117 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Akuru walkthrough • illustrated workspace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#232323;color:#ddd;font:13px "Segoe UI";overflow:hidden}
+header,.options,.tab,aside,#panel,.menu,.status{background:#515151;border:1px solid #242424}
+header,.options,.tab,.status{display:flex;gap:20px;align-items:center;padding:0 12px;height:33px}
+header{background:#535353}
+b{font-weight:600}
+.logo{background:#001e36;color:#37aeff;font:bold 15px Arial;padding:4px;border-radius:4px}
+.right{margin-left:auto}
+.options{height:42px;gap:15px;font-size:12px}
+select,button{background:#393939;color:#eee;border:1px solid #636363;border-radius:4px;padding:4px 10px;font-size:12px}
+.tab,.status{font-size:12px;color:#eee;height:32px;background:#343434;padding-left:48px}
+.tab span,aside b,#panel b{background:#505050;padding:7px 12px;display:inline-block}
+aside,#panel{position:absolute;top:75px;right:0;height:735px;width:378px;background:#393939}
+aside{background:#4a4a4a}
+.status{position:absolute;bottom:0;left:40px;right:378px;height:24px;padding:0 18px}
+#panel b{height:30px}
+iframe{border:none;width:376px;height:700px;display:block}
+#tools{position:absolute;left:0;top:75px;bottom:0;width:44px;background:#505050;border-right:1px solid #151515;display:grid;color:#e7e7e7;justify-items:center;align-content:start;font:19px/33px "Segoe UI Symbol"}
+#tools div:first-child{background:#282828;width:34px;text-align:center;border-radius:4px}
+#tools div:last-child{border:1px solid #000;background:#fff;width:21px;height:21px;box-shadow:8px 8px #222;margin-top:8px;margin-left:-5px}
+#window{padding:6px 9px}
+.menu{position:absolute;left:530px;top:32px;background:#f4f4f4;color:#212121;box-shadow:0 6px 15px #0006;border:1px solid #aaa;padding:4px;font-size:14px;width:255px}
+.menu div{padding:4px 13px 4px 25px;line-height:21px}
+.menu span{float:right}.active{background:#2171c7;color:white}
+#sub{left:781px;top:96px;width:170px}
+#poster{position:absolute;left:245px;top:128px;width:616px;height:636px;box-shadow:0 0 4px #0008;text-align:center;overflow:hidden;color:#fff7da}
+canvas{position:absolute;inset:0}
+#poster div{position:absolute;letter-spacing:4px;font:bold 12px Arial;left:0;width:100%}
+#poster #words{font:104px "FM Malithi";letter-spacing:0;width:fit-content;text-shadow:0 2px 10px #67280129;white-space:nowrap}
+#poster .caption{top:52px}
+#poster .bottom{bottom:34px;font:11px Arial}
+#poster .head{bottom:68px;font-size:20px;letter-spacing:9px}
+#poster .rule{bottom:112px;width:34px;left:291px;height:1px;background:#fff9cf}
+.color{margin:16px;height:203px;background:linear-gradient(0deg,#000,transparent),linear-gradient(90deg,white,transparent),#f70}
+.props{padding:25px 18px;height:166px;font-size:15px}
+.layer{padding:13px 20px;background:#626262;border-bottom:1px solid #333}
+</style>
+<header><span class="logo">Ps</span> File <span>Edit</span> Image <span>Layer</span> Type <span>Select</span> Filter <span>3D</span> View <span>Plugins</span> <span id="window">Window</span> Help <span class="right">—　　 □　　 ×</span></header>
+<div class="options">⌂　│　✥ ﹀　│　 ☑ Auto-Select <button>Layer　 ﹀</button>　 ☐ Show Transform Controls　 │　 ◧　⊞　◨　 │　 ⊟　⊡　⊜　　 ••• <span class="right">⌕　　 ▤ ﹀</span></div>
+<div class="tab"><span>Welcome.psd @ 50% (Sri Lanka, RGB/8) *　×</span></div>
+<div id="tools"><div>✥</div><div>⬚</div><div>⚐</div><div>⚝</div><div>⌗</div><div>⌁</div><div>◩</div><div>✎</div><div>♟</div><div>◩</div><div>◒</div><div>▧</div><div>◊</div><div>✒</div><div>Τ</div><div>➤</div><div>□</div><div>✋︎</div><div>⚲</div><div>•••</div><div></div></div>
+<div class="status">50%　　　 1232 px × 1272 px (72 ppi)　 ▸</div>
+<div id="poster"><canvas width="616" height="636"></canvas>
+<div class="caption">✦　 ISLAND JOURNAL　 ✦</div>
+<div id="words"></div><div class="rule"></div>
+<div class="head">SRI LANKA</div><div class="bottom">7° 52′ N　 •　 80° 46′ E</div></div>
+<aside><b>Color</b>　 Swatches　　 Gradients　　 Patterns<div class="color"></div>
+<b>Properties</b>　 Adjustments　　 Libraries
+<div class="props">T　　 Type Layer<br><br>Character<br><br><button>FM Malithi　　　　　　　 ﹀</button>　<button>Regular　　 ﹀</button></div>
+<b>Layers</b>　 Channels　　 Paths<br><br>　<button>Normal　　　　　　　 ﹀</button>　 Opacity　　 100%<br><br><div class="layer">◉　　　 T　　 Sri Lanka</div><div class="layer">◉　　　 T　　 Island Journal</div><div class="layer">◉　　　 ▧　　 Landscape</div></aside>
+<div id="panel" style="visibility:hidden"><b>Akuru</b>　 Properties　　 Layers<iframe src="../../Akuru-Windows/panel/index.html"></iframe></div>
+<section class="menu" hidden><div>Arrange <span>▸</span></div><div>Workspace <span>▸</span></div><div id="ext">Extensions (Legacy) <span>▸</span></div><hr><div>3D</div><div>Actions<span>Alt+F9</span></div><div>Adjustments</div><div>Brush Settings<span>F5</span></div><div>Brushes</div><div>Channels</div><div>Character</div><div>Color<span>F6</span></div><div>Comments</div><div>Gradients</div><div>History</div><div>Info<span>F8</span></div><div>Layers<span>F7</span></div><div>Libraries</div><div>Navigator</div><div>Paragraph</div><div>Paths</div><div>Patterns</div><div>Properties</div></section>
+<section id="sub" class="menu" hidden><div>Akuru</div></section>
+<script>
+// Original layered travel poster for the sample document.
+const c=document.querySelector('canvas').getContext('2d');
+let seed=125;
+const random=()=> (seed=seed*16807%2147483647)/2147483647;
+const g=c.createLinearGradient(0,0,0,450);
+['#882435','#dd5035','#ff8c45','#ffcf75','#f6dbad'].forEach((v,i)=>g.addColorStop(i/4,v));
+c.fillStyle=g;c.fillRect(0,0,616,636);
+c.fillStyle='#ffea9b';c.beginPath();c.arc(394,328,91,0,7);c.fill();
+for(let i=0;i<90;i++){
+ c.fillStyle='#fff6c31c';c.fillRect(random()*690-75,260+random()*130,random()*160,random()*2);
+}
+for(const [i,color] of ['#e69154','#c05e42','#8e4241','#513443','#253042','#102330','#091824'].entries()){
+ c.fillStyle=color;c.beginPath();c.moveTo(0,636);
+ let n=0;
+ for(let x=0;x<=616;x+=2){
+   n=n*.94+random()*4-2;
+   c.lineTo(x,341+i*33+Math.sin(x/84+i*2.9)*46+Math.cos(x/41+i)*10+n+random()*i);
+ }
+ c.lineTo(616,636);c.fill();
+}
+function palm(x,y,s,r){
+ c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);c.fillStyle='#091824';
+ c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-25,130,-9,360);c.lineTo(13,360);c.quadraticCurveTo(-18,100,5,0);c.fill();
+ for(const side of [-1,1]){
+ c.save();c.scale(side,1);
+ for(let branch=0;branch<6;branch++){
+   const a=-1.2+branch*.47+random()*.4;
+   c.save();c.rotate(a);
+   for(let j=0;j<70;j++){
+     const k=j*1.6,b=k*k*.007-k*.45;
+     c.beginPath();c.moveTo(k,b);c.lineTo(k+3,b-1);
+     c.quadraticCurveTo(k+19,b+7,k+15+random()*10,b+Math.sin(j/29)*(15+random()*25));c.fill();
+   }
+   c.restore();
+ }
+ c.restore();
+ }
+ c.restore();
+}
+palm(37,276,1.05,.22);palm(100,368,.64,.38);palm(574,385,.8,-.22);palm(522,430,.45,-.46);
+for(const [x,y,s] of [[460,205,.9],[505,181,1.2],[486,223,.55],[546,198,.75],[431,237,.55]]){
+ c.save();c.translate(x,y+23);c.scale(s,s);c.beginPath();c.moveTo(-18,-7);c.quadraticCurveTo(-8,-6,0,-2);c.quadraticCurveTo(9,-12,22,-10);c.quadraticCurveTo(10,-8,0,3);c.closePath();c.fill();c.restore();
+}
+const pixels=c.getImageData(0,0,616,636);
+for(let i=0;i<pixels.data.length;i+=4){
+ const n=random()*19-9;
+ for(let k=0;k<3;k++)pixels.data[i+k]+=n;
+}
+c.putImageData(pixels,0,0);
+const q=s=>document.querySelector(s);
+function openWindow(){
+ const x=q('#window').offsetLeft;
+ q('.menu').style.left=x+'px';q('#sub').style.left=x+251+'px';
+ q('#window').className='active';q('.menu').hidden=false;
+}
+function openPanel(){
+ q('#window').className='';q('#sub').hidden=q('.menu').hidden=true;q('#panel').style.visibility='visible';
+}
+</script>

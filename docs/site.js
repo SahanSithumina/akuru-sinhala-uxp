@@ -139,6 +139,8 @@ copy.onclick = async () => {
     await navigator.clipboard.writeText(text);
     if (output !== text) return;
     $('#copyText span').textContent = 'Copied!';
+    copy.classList.add('pulse');
+    copy.onanimationend = () => copy.classList.remove('pulse');
     $('#feedback').textContent = 'Copied to clipboard';
     clearTimeout(timer);
     timer = setTimeout(() => { $('#copyText span').textContent = 'Copy'; }, 2000);
@@ -185,7 +187,10 @@ function route() {
     if (dialog.open) dialog.close();
     return;
   }
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    $('#demo video').pause();
+    dialog.showModal();
+  }
   dialog.scrollTop = 0;
   $('.close').focus({preventScroll:true});
 }

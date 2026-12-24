@@ -17,6 +17,16 @@ Test the mobile menu, Sinhala output for `sinhala akuru`, copying all three form
 
 ## Artwork and fonts
 
+The small footer logo is the supplied transparent Mr. Graphic artwork with its outer padding trimmed. The intro plays once per tab on a fresh home page visit. Visitors can replay it from the footer or disable decorative motion using their system preferences.
+
+### Photoshop walkthrough
+
+The silent 14-second MP4 combines the Windows plugin UI and real Singlish conversion with a simulated Photoshop workspace. The renderer intercepts the new layer request and places its FM output on an original illustrated poster. No fonts are embedded in the video file.
+
+To regenerate the video on Windows, install a licensed FM Malithi font locally, make Chrome and FFmpeg with libx264 available, and install Playwright for Node. Run `node tools/walkthrough/render.cjs` from the project root. The script writes the MP4 and WebP poster to `docs`. Set `FFMPEG` to the encoder path if needed. Check the pointer positions and chapter times after panel layout changes.
+
+### Hero
+
 The three web fonts are distributed under the OFL licenses in `docs/fonts`. These serve the site interface and Unicode preview only.
 
 The hero image in `docs/akuru.webp` was generated with the built-in image tool using `Akuru-Windows/panel/assets/brand.png` as the shape reference. It was compressed to WebP for the site. The generation prompt follows.
