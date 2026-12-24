@@ -16,7 +16,7 @@ const apps = [
     tip:'Still missing? Check that Photoshop supports classic CEP extensions and that you installed Akuru under the same Windows account. Live editing needs Microsoft Edge WebView2 Runtime.'
   },
   {
-    id:'web', name:'Akuru Web', icon:'අ', color:'#c9afff', bg:'#281c46', status:'Available', kind:'Browser tool',
+    id:'web', name:'Akuru Web', icon:'akuru', color:'#c9afff', bg:'transparent', status:'Available', kind:'Browser tool',
     title:'Open the playground on this page',
     steps:['Type Singlish or paste Sinhala Unicode into the first box. Capital letters can change a sound.','Check the preview, choose Unicode, FM or ISI and press Copy. The preview stays in Sinhala even when copying font codes.','Paste into an editable text field. For FM or ISI, apply a compatible font to the pasted text.'],
     tip:'Use Unicode for messaging, websites and most mobile editors.'
@@ -77,6 +77,7 @@ const apps = [
   }
 ];
 const icons = {
+  akuru:'<img src="akuru-icon.webp" width="48" height="48" alt="">',
   windows:'<svg><use href="#windows"/></svg>',
   balloon:'<svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M10 18C10 15 4 12 4 8a8 8 0 1 1 16 0c0 4-6 7-6 10zm0 1h4l-1 4h-2z"/><path stroke="#153520" d="M12 18Q5 6 12 0Q19 6 12 18"/></svg>',
   android:'<svg viewBox="0 0 24 24"><path d="M2 18a10 10 0 0 1 20 0Z" fill="currentColor"/><path d="M7 10 4 5m13 5 3-5"/><path stroke="#0c3020" d="M8 14h.1m7.8 0h.1"/></svg>',
@@ -188,7 +189,6 @@ function route() {
     return;
   }
   if (!dialog.open) {
-    $('#demo video').pause();
     dialog.showModal();
   }
   dialog.scrollTop = 0;
@@ -205,7 +205,8 @@ $('#toggle').onclick = () => setMenu(!$('#menu').classList.contains('expanded'))
 $('header nav').onclick = () => setMenu(false);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 window.addEventListener('hashchange', route);
-route();
+if ($('.intro').hidden) route();
+else document.addEventListener('introfinished', route, {once:true});
 
 // A repeatable scatter of pinpoint lights behind the letter.
 let seed = 174;

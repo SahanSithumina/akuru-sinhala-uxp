@@ -17,13 +17,13 @@ Test the mobile menu, Sinhala output for `sinhala akuru`, copying all three form
 
 ## Artwork and fonts
 
-The small footer logo is the supplied transparent Mr. Graphic artwork with its outer padding trimmed. The intro plays once per tab on a fresh home page visit. Visitors can replay it from the footer or disable decorative motion using their system preferences.
+The small footer logo is the supplied transparent Mr. Graphic artwork with its outer padding trimmed. The intro is visible from the initial HTML paint on every page load, including refreshes. The Akuru icon is the Photoshop panel artwork from Design UI/icon.webp. Visitors can replay it from the footer or disable decorative motion using their system preferences.
 
 ### Photoshop walkthrough
 
-The silent 14-second MP4 combines the Windows plugin UI and real Singlish conversion with a simulated Photoshop workspace. The renderer intercepts the new layer request and places its FM output on an original illustrated poster. No fonts are embedded in the video file.
+The canvas in `docs/preview.js` animates a simulated Photoshop document using snapshots of the Windows panel, with the real Singlish conversion and FM output. It runs in view and pauses offscreen. Click the canvas or focus it and press Space to pause or resume. With reduced motion, the still preview remains until activated.
 
-To regenerate the video on Windows, install a licensed FM Malithi font locally, make Chrome and FFmpeg with libx264 available, and install Playwright for Node. Run `node tools/walkthrough/render.cjs` from the project root. The script writes the MP4 and WebP poster to `docs`. Set `FFMPEG` to the encoder path if needed. Check the pointer positions and chapter times after panel layout changes.
+To regenerate the workspace sprite sheet on Windows, install a licensed FM Malithi font locally, make Chrome available, and install Playwright and Sharp for Node. Run `node tools/walkthrough/render.cjs` from the project root. The script writes `docs/workspace.webp` and `docs/workspace.js`. Check pointer positions and update the still preview if the layout changes.
 
 ### Hero
 
@@ -32,3 +32,7 @@ The three web fonts are distributed under the OFL licenses in `docs/fonts`. Thes
 The hero image in `docs/akuru.webp` was generated with the built-in image tool using `Akuru-Windows/panel/assets/brand.png` as the shape reference. It was compressed to WebP for the site. The generation prompt follows.
 
 > Create one spectacular premium typographic sculpture for the hero of a designer's website. Square image. Reproduce the exact shape and topology of the dark Sinhala letter "අ" in the provided small icon reference as a SINGLE floating large 3D glyph, REMOVE the blue square completely. Keep the same orientation as the reference, absolutely accurate stem, small loop on the upper right and big closed bowl on the lower left. Render as a thick, softly rounded, luxurious iridescent liquid chrome glass solid with sweeping polished silver mirror highlights, glowing lilac, deep ultramarine violet, small pastel peach and electric cyan iridescent reflections in dark studio lighting. Rich flowing optical caustics and crisp fine chromatic dispersion in the edges. Front view with just a slight perspective turn to reveal the extruded sides and a very subtle counterclockwise tilt. Elegantly floating in pure pitch BLACK void background extending to all corners, no ground, no border, no particles, no shadows on background. Center the single glyph, fills 78 percent of image height with generous black margins. No other letters, no text, no logo tile, no extra elements. Octane render macro photography, extremely high-end art direction.
+
+The glass glyphs in `docs/ku.webp` and `docs/ru.webp` were generated with the built-in image tool using a shape reference typeset in Noto Sans Sinhala and the existing glass අ artwork. The generation prompt follows.
+
+> Render a matched pair of luxurious iridescent glass chrome Sinhala glyphs on a pure black background in a landscape 2:1 composition. The FIRST image is a precise shape template. Trace the two white Sinhala glyphs කු and රු EXACTLY, with their precise stroke paths, curves, junctions, small hooks, holes, open ends and spacing. The second image of the single purple glass letter is ONLY a material, lighting and style reference. Do not show the glyph in that second image. Recreate the first image's white glyphs as thick rounded dimensional liquid glass chrome sculptures with the second image's rich violet, glowing lilac, dark indigo, mirror silver, peach, and cyan shimmering reflected light and optical dispersion. Highly polished curved edges. Front view. Keep both distinct and fully visible, occupying ~70% of frame height each, centered respectively in the left and right halves of a completely black canvas, with a wide gap of empty pure black in the center for separating them. No shadow, no base, no other text, no border.

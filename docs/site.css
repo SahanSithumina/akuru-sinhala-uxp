@@ -51,8 +51,11 @@ em{font:italic 400 1.15em/.93 Instrument,serif;letter-spacing:-.036em;background
 .art:before,.art:after{content:"";position:absolute;inset:-17%;border-radius:50%;background:radial-gradient(closest-side at 37% 52%,#5231fc42,transparent),radial-gradient(closest-side at 70% 40%,#9726ce3b,transparent),radial-gradient(closest-side at 60% 66%,#1b4aff20,transparent)}
 .art:before{mask-image:radial-gradient(closest-side,#000 60%,transparent)}
 .art:after{inset:-16% -40%;background:repeating-linear-gradient(90deg,#afa1ff0d 0 1px,transparent 1px 60px),repeating-linear-gradient(#afa1ff0d 0 1px,transparent 1px 60px);mask-image:radial-gradient(closest-side,#000,transparent);z-index:-1}
-.sculpt{position:absolute;inset:4%;transform:translate(var(--x,0),var(--y,0));transition:transform 1s ease-out;mix-blend-mode:screen}
-.sculpt img{width:100%;display:block;transform:rotate(-10deg);animation:float 8s ease-in-out infinite;mask-image:radial-gradient(closest-side,#000 97%,transparent 100%)}
+.sculpt{position:absolute;inset:0;transform:translate(var(--x,0),var(--y,0)) rotate(-18deg);transition:transform 1s ease-out;mix-blend-mode:screen}
+.sculpt img{position:absolute;display:block;mix-blend-mode:screen;animation:float 6s ease-in-out infinite}
+.sculpt .a{width:48%;left:-9%;top:21%;rotate:5deg}
+.sculpt .ku{width:42%;left:27%;top:34%;rotate:10deg;animation-delay:-2s}
+.sculpt .ru{width:39%;left:64%;top:27%;rotate:9deg;animation-delay:-4s}
 .dust{position:absolute;left:50%;top:50%;font-size:min(.47vw,6.8px);width:1px;height:1px;border-radius:50%;transition:transform 1.5s;transform:translate(calc(-1 * var(--x,0px)),calc(-1 * var(--y,0px)))}
 .orbit{position:absolute;inset:23% -18%;border:1px solid #c3a3ff36;border-radius:50%;transform:rotate(-27deg);mask-image:linear-gradient(-20deg,#000,transparent 46%,#000)}
 .o2{inset:14% -10%;transform:rotate(-42deg);opacity:.62}
@@ -61,7 +64,7 @@ em{font:italic 400 1.15em/.93 Instrument,serif;letter-spacing:-.036em;background
 .s1{left:10%;top:36%}.s2{right:6%;top:18%;width:17px;height:17px;animation-delay:-2s}.s3{right:11%;bottom:23%;animation-delay:-1s}
 @keyframes enter{from{opacity:0;transform:translateY(18px)}}
 @keyframes show{from{opacity:0}}
-@keyframes float{50%{transform:translateY(-2.4%) rotate(-7deg)}}
+@keyframes float{50%{transform:translateY(-7%) rotate(4deg)}}
 @keyframes shine{50%{opacity:.44;transform:scale(.62) rotate(25deg)}}
 .quick{border-block:1px solid var(--line);background:linear-gradient(95deg,#0d0d11,#110f18,#0c0b10)}
 .quick .wrap{gap:4%;min-height:112px}
@@ -142,8 +145,8 @@ dialog .link{margin-right:14px}
   .card{padding:22px 16px;gap:11px}.card small{font-size:12px}.pitch p{max-width:24em}
 }
 @media(max-width:960px){
-  .wrap{width:90%}.scene{min-height:530px}.pitch p{width:45vw;font-size:16px}
-  .art{right:-5%}h1{font-size:7.6vw}.btn{font-size:14px;padding:0 18px;min-height:48px}
+  .wrap{width:90%}.scene{min-height:530px}.pitch p{width:42vw;font-size:16px}
+  .art{right:-3%;width:50%}h1{font-size:7.6vw}.btn{font-size:14px;padding:0 18px;min-height:48px}
   .bar{height:72px}.brand{font-size:26px}.brand img{width:34px}nav{gap:17px;margin:0;font-size:13px}.actions{gap:15px}
   .quick .wrap{display:block;padding:24px 0}.quick .label{margin-bottom:16px}
   #shortcuts a{flex-direction:column;gap:7px}

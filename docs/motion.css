@@ -1,46 +1,49 @@
-.maker,.watch,.lockup,.chapters button{display:flex;align-items:center}
+.maker,.watch,.lockup{display:flex;align-items:center}
 .maker{gap:16px}
 .maker img{object-fit:contain}
 .watch{gap:9px;width:fit-content;margin-top:22px;color:#e0dbe9;font-size:14px}
-.watch svg{width:14px;color:var(--accent);transition:transform .25s}
-.watch:hover svg{transform:scale(1.25)}
-.watch span,.chapters span{font-size:12px;color:#a7a0b8;font-variant-numeric:tabular-nums}
-.watch span{padding-left:10px;border-left:1px solid #ffffff33;line-height:1.1}
+.watch svg{width:17px;color:var(--accent);transform:rotate(90deg);transition:translate .25s}
+.watch:hover svg{translate:0 3px}
 .demo{display:grid;grid-template-columns:32% 63%;align-items:center;gap:5%}
 .demo h2{font-size:clamp(40px,4vw,60px)}
-.chapters{margin-top:23px;display:grid;gap:3px}
-.chapters button{padding:9px 0;gap:14px;text-align:left;font-size:14px;color:#cac7d6}
-.chapters span{background:#ffffff09;border-radius:6px;padding:4px 9px;transition:background-color .2s}
-.chapters button:hover,.chapters [aria-current=true]{color:white}
-.chapters button:hover span,.chapters [aria-current=true] span{background:#c4aaff;color:#14111a}
 .player{position:relative;min-width:0}
 .player:before{content:"";position:absolute;inset:-18% -4%;background:radial-gradient(ellipse,#935bf345,transparent 69%);pointer-events:none;z-index:-1}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:black;border-radius:17px;border:1px solid #ffffff32;box-shadow:0 24px 58px #0006}
-video:fullscreen{border-radius:0;border:0}
+#workspace{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#19181c url(photoshop-preview.webp) center/cover;border-radius:17px;border:1px solid #ffffff32;box-shadow:0 24px 58px #0006;cursor:pointer}
 .player details{padding:15px 0;border:0}
 .player summary{font-size:14px;color:var(--muted);justify-content:start}
-.intro{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at center,#221539 0%,#100c1a 38%,#08080b 73%);display:grid;place-items:center;overflow:hidden;animation:curtain .52s 1.55s both}
-.intro:before{content:"";position:absolute;width:min(120vw,1000px);aspect-ratio:2.9;transform:rotate(-21deg);border:1px solid #c6b4ff29;border-radius:50%;box-shadow:0 0 70px #ac79ff18;animation:orbitIntro 2s both}
-.lockup,.art{mix-blend-mode:screen}
-.lockup{font-size:clamp(54px,13vw,110px);font-weight:600;letter-spacing:-.075em;line-height:1.2;gap:.11em}
-.lockup img{width:1.4em;mix-blend-mode:screen;animation:letterIntro 1.05s cubic-bezier(.2,.8,.24,1) both}
-.lockup span{padding-right:.12em;animation:nameIntro .73s .52s cubic-bezier(.17,.83,.22,1) both}
-#skip{position:absolute;right:6%;bottom:7%;padding:10px 15px;font-size:13px;color:#d9d0eb}
-#skip span{margin-left:6px}
-@keyframes letterIntro{
-  0%{opacity:.86;transform:translateX(98%) scale(.68) rotate(-32deg);filter:blur(1px)}
-  40%{opacity:1;transform:translateX(98%) scale(1.16) rotate(-10deg);filter:blur(0)}
-  100%{transform:translateX(0) rotate(-6deg)}
+
+/* The splash is opaque from the first HTML paint, even before deferred scripts run. */
+.intro{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at center,#101b2a,#08080b 52%);display:grid;place-items:center;overflow:hidden}
+.intro.ready{animation:curtain .34s 1.25s both}
+.lockup{font-size:clamp(52px,10vw,84px);font-weight:650;letter-spacing:-.065em;gap:.23em;line-height:1.2;position:relative}
+.lockup img{width:1.02em;height:1.02em;transform:translateX(139%)}
+.lockup span{display:flex;visibility:hidden}
+.lockup b{font-weight:inherit;position:relative}
+.lockup b:nth-child(1){--type:.48s}
+.lockup b:nth-child(2){--type:.57s}
+.lockup b:nth-child(3){--type:.66s}
+.lockup b:nth-child(4){--type:.75s}
+.lockup b:nth-child(5){--type:.84s}
+.intro.ready img{animation:stamp .74s cubic-bezier(.2,.8,.26,1) both}
+.intro.ready b{animation:typeIn .16s var(--type) ease-out forwards}
+.intro.ready b:after{position:absolute;content:"";left:calc(100% + .06em);top:.14em;background:#61dfff;width:3px;height:.91em;border-radius:3px;box-shadow:0 0 12px #55cfff;opacity:0;animation:caret .09s var(--type) step-end}
+.intro.ready b:last-child:after{animation-duration:.35s;animation-timing-function:ease-in}
+@keyframes stamp{
+  0%{transform:translateX(139%) scale(.78) rotate(-9deg)}
+  38%{transform:translateX(139%) scale(1.08)}
+  100%{transform:translateX(0)}
 }
-@keyframes nameIntro{from{opacity:0;filter:blur(12px);transform:translateX(24%) scale(.88)}}
-@keyframes orbitIntro{from{opacity:0;scale:.4}to{opacity:.75;scale:1.24}}
+@keyframes typeIn{from{visibility:visible;translate:0 .04em}to{visibility:visible;translate:0 0}}
+@keyframes caret{from{opacity:1}to{opacity:0}}
 @keyframes curtain{to{opacity:0;visibility:hidden}}
+.art{mix-blend-mode:screen}
 @keyframes focusIn{from{opacity:0;filter:blur(10px);transform:translateY(23px) scale(.975)}}
 @keyframes pop{0%{transform:scale(.92) translateY(16px);opacity:0;filter:blur(8px)}75%{transform:scale(1.012)}}
 @keyframes veil{from{background-color:transparent;backdrop-filter:blur(0)}}
 @keyframes bounce{50%{transform:scale(1.1)}}
 @media(prefers-reduced-motion:no-preference){
-  .intro:not([hidden])~main .pitch,.intro:not([hidden])~main .art{animation-delay:1.56s}
+  .intro:not([hidden])~main .pitch,.intro:not([hidden])~main .art{animation-play-state:paused}
+  .intro.ready~main .pitch,.intro.ready~main .art{animation-play-state:running;animation-delay:1.22s}
   .revealed{animation:focusIn .68s cubic-bezier(.2,.74,.24,1) var(--lag,0ms) backwards}
   .card{animation:pop .42s both}
   .card.revealed{animation:focusIn .6s var(--lag,0ms) backwards}
@@ -52,16 +55,13 @@ video:fullscreen{border-radius:0;border:0}
 @media(max-width:960px){
   .demo{grid-template-columns:1fr;gap:28px}
   .demo h2 br{display:none}
-  .chapters{display:flex;flex-wrap:wrap;column-gap:24px}
 }
 @media(max-width:760px){
   .watch{margin:18px auto 0;font-size:13px}
   .pitch{padding-top:38px}
   .art{width:min(85%,390px);margin-top:2px}
-  .chapters{display:grid}
   .fine{column-gap:12px}
-  .watch span{width:auto}
-  video{border-radius:11px}
+  #workspace{border-radius:11px}
 }
 @media(prefers-reduced-motion:reduce){
   .intro,#replay{display:none}

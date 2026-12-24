@@ -8,11 +8,17 @@
     if (intro.hidden) return;
     clearTimeout(safety);
     intro.hidden = true;
+    intro.classList.remove('ready');
+    document.dispatchEvent(new Event('introfinished'));
   }
-  function playIntro() {
-    if (reduce.matches) return;
+  async function playIntro() {
     intro.hidden = false;
-    safety = setTimeout(finish, 4000);
+    safety = setTimeout(finish, 3400);
+    // The first paint is already covered. Begin the reveal only when the icon is ready.
+    try { await intro.querySelector('img').decode(); } catch { /* Show the wordmark alone. */ }
+    if (intro.hidden) return;
+    if (reduce.matches) { finish(); return; }
+    intro.classList.add('ready');
   }
   intro.addEventListener('animationend', e => { if (e.animationName === 'curtain') finish(); });
   intro.addEventListener('click', finish);
@@ -26,53 +32,9 @@
       finish();
     }
   });
-  if (!location.hash && scrollY < 1 && !reduce.matches) {
-    try {
-      if (!sessionStorage.getItem('akuru-intro')) {
-        sessionStorage.setItem('akuru-intro', 'seen');
-        playIntro();
-      }
-    } catch { /* Keep the page usable when storage is disabled. */ }
-  }
-
-  const video = document.querySelector('#demo video');
-  const chapters = [...document.querySelectorAll('.chapters button')];
-  let started = false;
-  function playAt(time) {
-    started = true;
-    video.currentTime = time;
-    video.play().catch(() => { /* Native controls remain available. */ });
-  }
-  for (const chapter of chapters) {
-    chapter.addEventListener('click', () => {
-      playAt(Number(chapter.dataset.time));
-      if (video.getBoundingClientRect().bottom > innerHeight) {
-        video.scrollIntoView({block:'center'});
-      }
-    });
-  }
-  video.addEventListener('play', () => { started = true; });
-  video.addEventListener('timeupdate', () => {
-    chapters.forEach((chapter, i) => {
-      const inChapter = video.currentTime >= Number(chapter.dataset.time) &&
-        (!chapters[i+1] || video.currentTime < Number(chapters[i+1].dataset.time));
-      chapter.setAttribute('aria-current', String(inChapter));
-    });
-  });
-  reduce.addEventListener('change', () => {
-    if (reduce.matches) { finish(); video.pause(); }
-  });
+  reduce.addEventListener('change', () => { if (reduce.matches) finish(); });
+  playIntro();
   if (!('IntersectionObserver' in window)) return;
-  const playback = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio >= .65 && !started && !reduce.matches &&
-        !navigator.connection?.saveData && !document.hidden && !document.querySelector('dialog[open]')) {
-      playAt(0);
-    } else if (!entry.isIntersecting && !document.fullscreenElement) {
-      video.pause();
-    }
-  }, {threshold:[0,.65]});
-  playback.observe(video);
-
   // Animate only on entry so keyboard navigation and deep links never wait for content.
   const reveal = new IntersectionObserver(entries => {
     let i = 0;
