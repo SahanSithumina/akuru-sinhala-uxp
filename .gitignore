@@ -21,6 +21,7 @@ build/
 *.ttf
 *.otf
 *.woff*
+!/docs/fonts/*.woff2
 *.psb
 *.psd
 /Design UI/

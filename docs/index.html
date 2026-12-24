@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <title>Akuru — Sinhala typing for creatives</title>
+  <meta name="description" content="Type Singlish, copy Sinhala Unicode or convert to FM and ISI fonts. Try Akuru online for free or download the offline Photoshop panel for Windows.">
+  <meta property="og:title" content="Akuru — Type Sinhala. Create freely.">
+  <meta property="og:description" content="A free Sinhala type tool for designers. Try the web playground or install the Photoshop panel.">
+  <meta property="og:image" content="https://sahansithumina.github.io/akuru-sinhala-uxp/akuru.webp">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="engine/singlish.js"></script>
+  <script defer src="engine/legacy.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.1.8-.25.8-.56v-2.2c-3.25.7-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.74.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.04 1.8 2.74 1.28 3.41.99.1-.76.4-1.28.75-1.58-2.6-.3-5.33-1.3-5.33-5.78 0-1.28.46-2.33 1.2-3.15-.12-.29-.52-1.49.12-3.1 0 0 .98-.32 3.22 1.2a11.3 11.3 0 0 1 5.86 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.81.12 3.1.75.82 1.2 1.87 1.2 3.15 0 4.5-2.74 5.48-5.35 5.77.42.37.8 1.08.8 2.18v3.23c0 .31.2.67.8.56A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2 2h9.1v9.1H2zm10.9 0H22v9.1h-9.1zM2 12.9h9.1V22H2zm10.9 0H22V22h-9.1z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="mark.svg" alt="">Akuru</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#playground">Playground</a><a href="#apps">Apps &amp; guides</a><a href="#faq">FAQ</a><a href="#about">About</a>
+      </nav>
+      <div class="actions">
+        <a class="git" href="https://github.com/SahanSithumina/akuru-sinhala-uxp" aria-label="Akuru on GitHub"><svg><use href="#github"/></svg></a>
+        <a class="btn small" href="#download">Download <svg><use href="#down"/></svg></a>
+        <button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg><path d="M2 7h17M2 14h17"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap scene">
+        <div class="pitch">
+          <a href="#guide/photoshop" class="badge"><i></i> v1.5.1 <span></span> Photoshop for Windows <svg><use href="#arrow"/></svg></a>
+          <h1 id="headline">Type Sinhala.<br><em>Create freely.</em></h1>
+          <p>Turn Singlish into Sinhala as you type. Work directly in Photoshop or copy Unicode, FM and ISI text into your favorite editor.</p>
+          <div class="ctas">
+            <a href="#download" class="btn primary"><svg><use href="#windows"/></svg> Get Akuru free</a>
+            <a href="#playground" class="btn secondary"><svg><use href="#spark"/></svg> Try it live</a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="dust"></div>
+          <div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div>
+          <div class="sculpt"><img src="akuru.webp" fetchpriority="high" alt=""></div>
+          <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div>
+        </div>
+      </div>
+    </section>
+    <div class="quick"><div class="wrap">
+      <a href="#apps" class="label">App guides <svg><use href="#arrow"/></svg></a>
+      <div id="shortcuts"></div>
+    </div></div>
+    <section id="playground" class="wrap block">
+      <div class="label">01 &nbsp; / &nbsp; Playground</div>
+      <h2>See your words <em>in Sinhala.</em></h2>
+      <p>Type in English letters or paste Sinhala Unicode. Your text stays in this browser.</p>
+      <div class="editor">
+        <div class="pane">
+          <div class="tools"><label for="input">Singlish or Sinhala</label><button id="clear">Clear <svg><use href="#close"/></svg></button></div>
+          <textarea id="input" maxlength="5000" placeholder="Try aayuboowan…" spellcheck="false" autocapitalize="off" autocomplete="off">sinhala akuru</textarea>
+          <div class="examples"><button>aayuboowan</button><button>shree lankaa</button><button>vidhyaawa</button></div>
+        </div>
+        <div class="pane">
+          <div class="tools"><span><i></i> Live preview</span><div class="formats" role="group" aria-label="Copy format"><button aria-pressed="true">Unicode</button><button aria-pressed="false">FM</button><button aria-pressed="false">ISI</button></div></div>
+          <output id="preview" for="input" lang="si"></output>
+          <div class="tools"><small id="hint"></small><button class="btn primary small" id="copyText"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
+          <textarea id="manual" aria-label="Select and copy this output" readonly hidden></textarea>
+          <span id="feedback" role="status"></span>
+        </div>
+      </div>
+      <a class="link" href="https://github.com/SahanSithumina/akuru-sinhala-uxp/tree/main/Akuru-Windows#singlish-reference">Singlish typing reference ↗</a>
+    </section>
+    <section id="apps" class="wrap block">
+      <div class="label">02 &nbsp; / &nbsp; Apps &amp; guides</div>
+      <h2>Find Akuru <em>in your workflow.</em></h2>
+      <p>Open a setup guide, check release plans or learn where to paste your text.</p>
+      <div class="filters">
+        <div role="group" aria-label="Filter apps"><button aria-pressed="true">All</button><button aria-pressed="false">Available</button><button aria-pressed="false">Planned</button><button aria-pressed="false">Web tips</button></div>
+        <label class="search"><svg><circle cx="9" cy="9" r="6"/><path d="m14 14 6 6"/></svg><input type="search" id="search" placeholder="Search apps" aria-label="Search apps"></label>
+      </div>
+      <div id="cards"></div>
+      <p id="empty" hidden>No matches. Try a different app name or filter.</p>
+      <noscript>Enable JavaScript to use the playground and app guides. <a href="https://github.com/SahanSithumina/akuru-sinhala-uxp#readme">Read the Photoshop instructions ↗</a></noscript>
+    </section>
+    <section id="faq" class="wrap block faq">
+      <div><div class="label">03 &nbsp; / &nbsp; FAQ</div><h2>Need <em>help?</em></h2>
+        <a class="link" href="https://github.com/SahanSithumina/akuru-sinhala-uxp/issues">Ask on GitHub ↗</a>
+      </div>
+      <div>
+        <details open><summary>Where is Akuru after installation?</summary><p>Restart Photoshop on Windows and open <strong>Window → Extensions (Legacy) → Akuru</strong>. In Photoshop 2020, look under Extensions. Once docked, look for the අ icon. <a href="#guide/photoshop">See the full guide →</a></p></details>
+        <details><summary>Why do I see English letters or symbols?</summary><p>FM and ISI produce codes for specific fonts. Apply a matching installed font such as FM Malithi or Isi Agni to the entire text layer. In the playground, choose Unicode for apps without those fonts. No design fonts come with the plugin.</p></details>
+        <details><summary>Can I use Akuru offline?</summary><p>Yes. The Photoshop panel converts text locally. The playground needs a connection to load, then converts in your browser. Proofread the result before publishing.</p></details>
+        <details><summary>Is there a Windows app or Android APK?</summary><p>The current .exe installs the Photoshop panel. A standalone Windows app and an Android APK are planned, with no release dates yet. Use the <a href="#playground">web playground</a> on desktop or mobile in the meantime.</p></details>
+        <details><summary>Is Akuru free?</summary><p>Yes. The typing and conversion code is open source under the MIT license. Photoshop and third-party fonts have their own licenses.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="about">
+    <div class="wrap">
+      <div class="footer-main">
+        <div><a class="brand" href="#top"><img src="mark.svg" alt="">Akuru</a>
+          <p>Built by <strong>M. Sahan Sithumina</strong> <br>of Mr.Graphic for designers who work in Sinhala.</p>
+          <a href="https://github.com/SahanSithumina">GitHub ↗</a> &nbsp; &nbsp; <a href="https://www.linkedin.com/in/sahan-sithumina-6202903a8/">LinkedIn ↗</a>
+        </div>
+        <div><strong>Product</strong><a href="#download">Download</a><a href="#playground">Playground</a><a href="#apps">App guides</a></div>
+        <div><strong>Resources</strong><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Guide.pdf">PDF guide ↗</a><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/releases">Releases ↗</a><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/issues">Report an issue ↗</a></div>
+      </div>
+      <div class="fine"><span>© 2026 Mr.Graphic</span><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/blob/main/PRIVACY.md">Privacy</a><a href="engine/LICENSE.txt">MIT License</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <dialog aria-labelledby="title"><div class="sheet"><button aria-label="Close" class="close"><svg><use href="#close"/></svg></button><div id="content"></div></div></dialog>
+</body>
+</html>
