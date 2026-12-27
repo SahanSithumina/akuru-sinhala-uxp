@@ -2,6 +2,12 @@
 
 GitHub Pages serves `main` from `/docs`. Open `docs/index.html` to preview locally. The site has no runtime dependencies or build step. For clipboard testing use localhost or HTTPS.
 
+## Cloudflare
+
+[Akuru on Cloudflare](https://akuru.akuru.workers.dev/) uses the static Worker named `akuru` on the account's `akuru.workers.dev` subdomain. GitHub Pages deploys on push. Cloudflare is a separate direct upload.
+
+To update Cloudflare, export only the tracked site files with `git archive --format=zip --output=tmp/akuru-site.zip HEAD:docs`. Extract the ZIP into a fresh `akuru/public` staging folder outside the repository. From the lowercase `akuru` directory, run `cf deploy ./public --dry-run` with the Cloudflare CLI and check that the generated Worker name is `akuru`. Select the same account and run `cf deploy ./public` using a profile with Worker deployment permissions. Verify the homepage, download dialog and typing playground over HTTPS.
+
 ## Updating a release
 
 The homepage and download dialog use GitHub's public release asset totals. The counter includes Akuru-Setup.exe and versioned Windows ZIP files across releases, including repeat downloads. When publishing a new release, refresh the dated fallback in `docs/site.js` and the matching HTML total. If package names change, update the file filter as well.
