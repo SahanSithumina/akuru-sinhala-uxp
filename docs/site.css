@@ -47,6 +47,23 @@ h1{font-size:clamp(74px,7.05vw,107px);line-height:1.01;letter-spacing:-.076em;fo
 em{font:italic 400 1.15em/.93 Instrument,serif;letter-spacing:-.036em;background:linear-gradient(105deg,#e1d2ff 5%,#bea2ff 53%,#ecbfff);background-clip:text;color:transparent;padding-right:.08em}
 .pitch p{font-size:clamp(17px,1.32vw,20px);letter-spacing:-.02em;line-height:1.6;max-width:26em;text-wrap:pretty}
 .ctas{gap:14px;margin-top:34px}
+.hero-meta,.download-total{display:flex;align-items:center}
+.hero-meta{margin-top:22px;gap:17px;flex-wrap:wrap}
+.hero-meta .watch{margin:0;font-size:13px}
+.download-total{gap:5px;color:#c8c6ce;font-size:13px;font-variant-numeric:tabular-nums}
+.download-total svg{width:16px;height:16px;color:var(--accent);margin-right:2px}
+.download-total:after{content:"";height:15px;width:1px;background:#ffffff35;margin-left:12px}
+.download-summary{margin:16px 0 0;font-size:14px;color:var(--accent);font-variant-numeric:tabular-nums}
+.download-summary small{display:block;margin-top:4px}
+@media(max-width:760px){
+  .hero-meta{justify-content:center;gap:9px;margin-top:18px}
+  .download-total:after{margin-left:4px}
+  .hero-meta .watch,.download-total{font-size:12px;gap:4px}
+}
+@media(max-width:380px){
+  .hero-meta{flex-direction:column}
+  .download-total:after{display:none}
+}
 .art{position:absolute;right:-3%;top:50%;width:54%;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;animation:show 1.3s both}
 .art:before,.art:after{content:"";position:absolute;inset:-17%;border-radius:50%;background:radial-gradient(closest-side at 37% 52%,#5231fc42,transparent),radial-gradient(closest-side at 70% 40%,#9726ce3b,transparent),radial-gradient(closest-side at 60% 66%,#1b4aff20,transparent)}
 .art:before{mask-image:radial-gradient(closest-side,#000 60%,transparent)}

@@ -4,6 +4,8 @@ GitHub Pages serves `main` from `/docs`. Open `docs/index.html` to preview local
 
 ## Updating a release
 
+The homepage and download dialog use GitHub's public release asset totals. The counter includes Akuru-Setup.exe and versioned Windows ZIP files across releases, including repeat downloads. When publishing a new release, refresh the dated fallback in `docs/site.js` and the matching HTML total. If package names change, update the file filter as well.
+
 1. Check the published assets on GitHub. Update the version, links and compatibility copy in `docs/index.html` and `docs/site.js`. Only mark an app available after verifying its download and instructions.
 2. Edit the app list at the top of `docs/site.js`. Keep each app ID stable so links such as `#guide/photoshop` still work. Missing status defaults to Planned.
 3. When the plugin conversion engine changes, run the following from the repository root in PowerShell. These two copies let Pages serve the same local engine without exposing the entire repository as a website.

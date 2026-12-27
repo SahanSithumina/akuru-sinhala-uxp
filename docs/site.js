@@ -3,6 +3,45 @@
 const $ = selector => document.querySelector(selector);
 const repo = 'https://github.com/SahanSithumina/akuru-sinhala-uxp';
 const release = repo + '/releases/download/v1.5.1/';
+
+// Verified public release totals for offline loads or GitHub API rate limits.
+let downloads = {exe:14, zip:9, asOf:'27 Dec 2026'};
+function showDownloads() {
+  const {exe,zip,asOf} = downloads;
+  const total = (exe+zip).toLocaleString('en-US');
+  document.querySelectorAll('[data-total]').forEach(el => { el.textContent = total; });
+  const source = asOf ? 'GitHub as of ' + asOf : 'GitHub releases';
+  $('.download-total').title = source + ' · Windows installers and ZIPs across all versions';
+  const details = $('.download-summary small');
+  if (details) details.textContent = exe + ' installers · ' + zip + ' ZIPs · ' + source +
+    '. Includes repeat downloads across versions.';
+}
+async function refreshDownloads() {
+  let exe=0, zip=0, matched=false;
+  for (let page=1; ;page++) {
+    const url='https://api.github.com/repos/SahanSithumina/akuru-sinhala-uxp/releases?per_page=100&page='+page;
+    const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});
+    if (!response.ok) return;
+    const releases=await response.json();
+    for (const release of releases) {
+      if (release.draft) continue;
+      for (const asset of release.assets) {
+        if (!/^Akuru-(Setup\.exe|[\d.]+-Windows\.zip)$/i.test(asset.name)) continue;
+        if (!Number.isSafeInteger(asset.download_count) || asset.download_count<0) return;
+        matched=true;
+        if (/\.exe$/i.test(asset.name)) exe+=asset.download_count;
+        else zip+=asset.download_count;
+      }
+    }
+    if (releases.length<100) break;
+  }
+  if (matched) {
+    downloads={exe,zip};
+    showDownloads();
+  }
+}
+showDownloads();
+refreshDownloads().catch(()=>{ /* Keep the dated count if GitHub is unavailable. */ });
 const apps = [
   {
     id:'photoshop', name:'Photoshop', icon:'Ps', color:'#49b6ff', bg:'#062344',
@@ -171,9 +210,11 @@ function route() {
       <p>Version 1.5.1 · Windows x64 · Free</p>
       <p>Requires Photoshop 2020 or later with classic CEP extensions. Install a licensed FM or ISI font separately.</p>
       <a class="btn primary" href="${release}Akuru-Setup.exe"><svg><use href="#down"/></svg>Download Akuru-Setup.exe</a>
+      <div class="download-summary"><strong data-total></strong> Windows downloads<small></small></div>
       <p class="note">This installs the Photoshop panel only. Windows may show an unknown publisher. <a href="${release}SHA256SUMS.txt">Check SHA-256 ↗</a></p>
       <a class="link" href="#guide/photoshop">Where do I find it after installing? →</a>
       <a class="link" href="#apps">Other apps and platforms →</a>`;
+    showDownloads();
   } else if (app) {
     const installed = app.id === 'photoshop';
     const info = app.status === 'Planned' ? 'Planned release. No installer or in-app Akuru menu yet. For now, copy Unicode from the playground first.' :
