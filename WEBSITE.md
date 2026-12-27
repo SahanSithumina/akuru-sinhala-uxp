@@ -4,7 +4,13 @@ GitHub Pages serves `main` from `/docs`. Open `docs/index.html` to preview local
 
 ## Cloudflare
 
-[Akuru on Cloudflare](https://akuru.akuru.workers.dev/) uses the static Worker named `akuru` on the account's `akuru.workers.dev` subdomain. GitHub Pages deploys on push. Cloudflare is a separate direct upload.
+The primary address is [akuruapp.pages.dev](https://akuruapp.pages.dev/). The Cloudflare Pages project `akuruapp` uses Direct Upload with production branch `main`. GitHub Pages updates on push. Cloudflare Pages needs a separate deployment.
+
+To publish an update, export the committed site with `git archive --format=zip --output=akuruapp.zip HEAD:docs`. In Cloudflare Workers & Pages, open the existing `akuruapp` project, create a production deployment and upload the ZIP. Verify the download count and Sinhala playground at the primary address after deployment.
+
+### Previous Workers address
+
+[The original Cloudflare site](https://akuru.akuru.workers.dev/) uses the static Worker named `akuru` on the account's `akuru.workers.dev` subdomain. It remains a separate deployment.
 
 To update Cloudflare, export only the tracked site files with `git archive --format=zip --output=tmp/akuru-site.zip HEAD:docs`. Extract the ZIP into a fresh `akuru/public` staging folder outside the repository. From the lowercase `akuru` directory, run `cf deploy ./public --dry-run` with the Cloudflare CLI and check that the generated Worker name is `akuru`. Select the same account and run `cf deploy ./public` using a profile with Worker deployment permissions. Verify the homepage, download dialog and typing playground over HTTPS.
 
