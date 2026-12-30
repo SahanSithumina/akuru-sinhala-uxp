@@ -1,6 +1,16 @@
 ![Akuru Sinhala Type Tool for Windows and Mr.Graphic](docs/akuru-mrgraphic.png)
 
-# Akuru for Adobe Photoshop
+# Akuru for Photoshop and Illustrator
+
+[Windows downloads and setup guides](https://akuruapp.pages.dev/#download)
+
+## Illustrator for Windows
+
+[Download Akuru for Illustrator 0.2.0](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/illustrator-v0.2.0/Akuru-Illustrator-Setup.exe) · [Release notes and SHA-256](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/illustrator-v0.2.0) · [Source and installation](Akuru-Illustrator/README.md)
+
+Tested with Illustrator 2022. Close Illustrator, run the installer and reopen **Window → Extensions → Akuru Ai**. Create editable text, insert at the Type cursor or replace a selection. Install a compatible FM or ISI font separately. Windows may show an unknown publisher. Both panels can be installed together.
+
+## Photoshop for Windows
 
 Type **Singlish** or paste **Sinhala Unicode** directly into a dockable Photoshop panel. Preview the result, choose **FM Fonts** or **ISI Fonts** and insert it at the Type cursor. Conversion works offline.
 

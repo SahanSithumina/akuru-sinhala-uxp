@@ -205,3 +205,15 @@ dialog .link{margin-right:14px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* App-specific Windows downloads */
+dialog .installer{display:flex;width:100%;gap:12px;padding:13px 16px;border-radius:16px;text-align:left;margin:20px 0 0;color:#10121b;letter-spacing:-.2px}
+dialog .installer.photoshop{background:#a6dbff}
+dialog .installer.illustrator{background:#ffc17e}
+dialog .installer:hover{filter:brightness(1.08)}
+.installer img{object-fit:contain}
+.installer span{flex:1;font-weight:700}
+.installer small{display:block;margin-top:4px;color:#322f3b;font-size:12px;font-weight:500}
+.download-choice>div{display:flex;justify-content:space-between;padding:7px 5px 0;font-size:13px;color:var(--accent)}
+.download-choice a:hover{text-decoration:underline}
+@media(max-width:390px){dialog .installer{padding:12px 9px;gap:6px}.installer img{width:30px;height:30px}.installer small{font-size:11px}}

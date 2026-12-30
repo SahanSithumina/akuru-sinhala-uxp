@@ -3,9 +3,16 @@
 const $ = selector => document.querySelector(selector);
 const repo = 'https://github.com/SahanSithumina/akuru-sinhala-uxp';
 const release = repo + '/releases/download/v1.5.1/';
+const installers = {
+  photoshop: {version:'1.5.1', requires:'Photoshop 2020+', image:'akuru-icon.webp',
+    url:release+'Akuru-Setup.exe', checksum:release+'SHA256SUMS.txt'},
+  illustrator: {version:'0.2.0', requires:'Illustrator 2022+', image:'akuru-illustrator.png',
+    url:repo+'/releases/download/illustrator-v0.2.0/Akuru-Illustrator-Setup.exe',
+    checksum:repo+'/releases/tag/illustrator-v0.2.0'}
+};
 
 // Verified public release totals for offline loads or GitHub API rate limits.
-let downloads = {exe:14, zip:9, asOf:'27 Dec 2026'};
+let downloads = {exe:79, zip:13, asOf:'30 Dec 2026'};
 function showDownloads() {
   const {exe,zip,asOf} = downloads;
   const total = (exe+zip).toLocaleString('en-US');
@@ -26,7 +33,7 @@ async function refreshDownloads() {
     for (const release of releases) {
       if (release.draft) continue;
       for (const asset of release.assets) {
-        if (!/^Akuru-(Setup\.exe|[\d.]+-Windows\.zip)$/i.test(asset.name)) continue;
+        if (!/^Akuru-((?:Illustrator-)?Setup\.exe|[\d.]+-Windows\.zip)$/i.test(asset.name)) continue;
         if (!Number.isSafeInteger(asset.download_count) || asset.download_count<0) return;
         matched=true;
         if (/\.exe$/i.test(asset.name)) exe+=asset.download_count;
@@ -68,9 +75,14 @@ const apps = [
   },
   {
     id:'illustrator', name:'Illustrator', icon:'Ai', color:'#ff9c28', bg:'#3c1c04',
-    kind:'Vector plugin', title:'Type tool → Artboard',
-    steps:['Select the Type tool (T). Click the artboard for a short line or drag a box for a paragraph.','Replace the placeholder with your copied text.','Open Window → Type → Character to pick a compatible font.'],
-    tip:'Keep an editable copy before converting text to outlines.'
+    status:'Available', kind:'Windows plugin', title:'Window → Extensions → Akuru Ai',
+    steps:[
+      'Close Illustrator. Run Akuru-Illustrator-Setup.exe and choose Install Akuru or Repair / Update.',
+      'Restart Illustrator and open Window → Extensions → Akuru Ai. You can dock the orange icon beside your other panels.',
+      'Type "sinhala akuru" or paste Sinhala. Choose FM or ISI and click New text to create editable text on the active artboard.',
+      'For a word or phrase, use the Type tool. Wait for Cursor synced to insert, or highlight text and choose Replace selection. To replace an entire object, select it and confirm Update text.'
+    ],
+    tip:'Tested in Illustrator 2022 on Windows x64. Requires classic CEP extensions. Install a compatible FM or ISI font separately. If the cursor clears, click in the text again.'
   },
   {
     id:'indesign', name:'InDesign', icon:'Id', color:'#ff5397', bg:'#480826',
@@ -94,7 +106,7 @@ const apps = [
     id:'windows', name:'Windows', icon:'windows', color:'#60bbff', bg:'#0a283e',
     kind:'Standalone .exe', title:'Use Akuru in a browser tab',
     steps:['Keep the playground open next to the app you’re using.','Choose Unicode and copy your line.','Place the cursor in a text field in your Windows app and press Ctrl+V.'],
-    tip:'Akuru-Setup.exe currently installs the Photoshop panel. There is no standalone Start menu app yet.'
+    tip:'The two Windows installers add panels to Photoshop and Illustrator. There is no standalone Start menu app yet.'
   },
   {
     id:'android', name:'Android', icon:'android', color:'#6ae19d', bg:'#0c3020',
@@ -194,6 +206,14 @@ copy.onclick = async () => {
 };
 render();
 
+function downloadButton(app) {
+  const file = installers[app.id];
+  return `<a class="btn installer ${app.id}" href="${file.url}">
+    <img src="${file.image}" alt="" width="38" height="38">
+    <span>Download for ${app.name}<small>v${file.version} · ${file.requires}</small></span>
+    <svg><use href="#down"/></svg>
+  </a>`;
+}
 const dialog = $('dialog');
 function closeSheet() {
   if (dialog.open) dialog.close();
@@ -206,24 +226,26 @@ function route() {
   const app = apps.find(item => guide(item) === location.hash);
   if (location.hash === '#download') {
     $('#content').innerHTML = `
-      ${icon(apps[0])}<h2 id="title">Akuru for Photoshop</h2>
-      <p>Version 1.5.1 · Windows x64 · Free</p>
-      <p>Requires Photoshop 2020 or later with classic CEP extensions. Install a licensed FM or ISI font separately.</p>
-      <a class="btn primary" href="${release}Akuru-Setup.exe"><svg><use href="#down"/></svg>Download Akuru-Setup.exe</a>
+      <h2 id="title">Get Akuru</h2>
+      <p>Free for Windows x64 · Choose your Adobe app.</p>
+      ${apps.filter(item => installers[item.id]).map(item => `
+        <div class="download-choice">
+          ${downloadButton(item)}
+          <div><a href="${guide(item)}">Setup guide</a><a href="${installers[item.id].checksum}">Check SHA-256 ↗</a></div>
+        </div>`).join('')}
+      <p class="note">Both panels need classic CEP extensions. Install a licensed FM or ISI font separately. Windows may show an unknown publisher.</p>
       <div class="download-summary"><strong data-total></strong> Windows downloads<small></small></div>
-      <p class="note">This installs the Photoshop panel only. Windows may show an unknown publisher. <a href="${release}SHA256SUMS.txt">Check SHA-256 ↗</a></p>
-      <a class="link" href="#guide/photoshop">Where do I find it after installing? →</a>
       <a class="link" href="#apps">Other apps and platforms →</a>`;
     showDownloads();
   } else if (app) {
-    const installed = app.id === 'photoshop';
+    const installed = installers[app.id];
     const info = app.status === 'Planned' ? 'Planned release. No installer or in-app Akuru menu yet. For now, copy Unicode from the playground first.' :
       app.status === 'Web tips' ? 'Use the playground to copy Unicode first. No plugin is required.' : app.kind + ' · Available now';
     $('#content').innerHTML = `
       ${icon(app)}<h2 id="title">${app.name}</h2><p>${info}</p>
       <h3>${app.title}</h3><ol>${app.steps.map(step => '<li>'+step+'</li>').join('')}</ol>
       <p class="note">${app.tip}</p>
-      ${installed ? `<a class="btn primary" href="#download">Get Akuru</a> <a class="link" href="${release}Akuru-Guide.pdf">PDF guide ↗</a>` :
+      ${installed ? downloadButton(app) + (app.id === 'photoshop' ? `<a class="link" href="${release}Akuru-Guide.pdf">PDF guide ↗</a>` : '') :
         '<a class="btn primary" href="#playground">Open playground →</a>'}`;
   } else {
     if (dialog.open) dialog.close();
