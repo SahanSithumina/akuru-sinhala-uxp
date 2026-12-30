@@ -2,33 +2,48 @@
 
 # Akuru for Photoshop and Illustrator
 
-[Windows downloads and setup guides](https://akuruapp.pages.dev/#download)
+Type `sinhala akuru` to preview **සිංහල අකුරු**, or paste Sinhala Unicode directly into your Adobe workspace. Both Akuru panels convert text offline, support FM and ISI fonts, and let you edit text at the Type cursor.
 
-## Illustrator for Windows
+## Choose your Windows installer
 
-[Download Akuru for Illustrator 0.2.0](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/illustrator-v0.2.0/Akuru-Illustrator-Setup.exe) · [Release notes and SHA-256](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/illustrator-v0.2.0) · [Source and installation](Akuru-Illustrator/README.md)
+| Adobe app | Download for Windows x64 | Watch | Verify |
+| --- | --- | --- | --- |
+| <img src="docs/akuru-illustrator.png" width="28" alt=""> **Illustrator** | [Akuru for Illustrator v0.2.0](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/illustrator-v0.2.0/Akuru-Illustrator-Setup.exe) | [Illustrator demo](https://akuruapp.pages.dev/#illustrator-demo) | [Release notes and SHA-256](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/illustrator-v0.2.0) |
+| <img src="docs/akuru-icon.webp" width="28" alt=""> **Photoshop** | [Akuru for Photoshop v1.5.1](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Setup.exe) | [Photoshop demo](https://akuruapp.pages.dev/#demo) | [Release notes](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.1) · [SHA-256](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/SHA256SUMS.txt) |
 
-Tested with Illustrator 2022. Close Illustrator, run the installer and reopen **Window → Extensions → Akuru Ai**. Create editable text, insert at the Type cursor or replace a selection. Install a compatible FM or ISI font separately. Windows may show an unknown publisher. Both panels can be installed together.
+You can install both panels. Each has its own version number and installer. For browser-only conversion, [try the Sinhala playground](https://akuruapp.pages.dev/#playground).
 
-## Photoshop for Windows
+Save your work, close the Adobe app and run its installer. Choose **Install Akuru** for a new installation or **Repair / Update** for an existing one. Windows may show an unknown publisher. To verify the file, run `Get-FileHash .\Akuru-Illustrator-Setup.exe -Algorithm SHA256` in PowerShell from the download folder and compare the result with the matching checksum above. For Photoshop, use `Akuru-Setup.exe`.
 
-Type **Singlish** or paste **Sinhala Unicode** directly into a dockable Photoshop panel. Preview the result, choose **FM Fonts** or **ISI Fonts** and insert it at the Type cursor. Conversion works offline.
+## Illustrator
 
-**[Download Akuru 1.5.1 for Windows x64](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Setup.exe)** · [ZIP with guide](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-1.5.1-Windows.zip) · [Checksums](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/SHA256SUMS.txt) · [Release notes](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/tag/v1.5.1)
+Requires Illustrator 2022 or later with classic CEP extensions. Tested in Illustrator 2022.
 
-[PDF guide](output/pdf/Akuru-Guide.pdf) · [Typing reference and troubleshooting](Akuru-Windows/README.md) · [Build from source](CONTRIBUTING.md)
+1. Restart Illustrator and open **Window → Extensions → Akuru Ai**. Dock the orange **අ** icon beside your other panels.
+2. Open a document. Type `aayuboowan` in Singlish mode and check the preview for **ආයුබෝවන්**.
+3. Choose **FM Fonts** or **ISI Fonts**, then click **New text** to create editable text on the active artboard.
 
-**Version 1.5.1** moves draft updates off the input thread to prevent a freeze when Photoshop pauses reading them. The fix passed isolated tests. Live verification in Photoshop is pending.
+To insert text, click inside a word or line with the Type tool. Wait for **Cursor synced** and click **Insert at cursor**. To replace a few words, highlight them and click **Replace selection**. To replace an entire unlinked text object, select it with the Selection tool and confirm **Update text**.
 
-## Get started
+If the cursor clears, click inside the text again. Typing in Akuru changes the preview until you choose an action.
 
-1. Save your work and close Photoshop. Run **Akuru-Setup.exe** and choose **Install Akuru** or **Repair / Update**. Windows may show an unknown publisher. You can verify the installer with `Get-FileHash .\Akuru-Setup.exe -Algorithm SHA256` in PowerShell and compare it with the checksums above.
-2. Start Photoshop and open **Window → Extensions (Legacy) → Akuru**. In Photoshop 2020, look under **Extensions**. Dock the **අ** icon beside Character or Glyphs.
-3. Type `sinhala akuru` to preview **සිංහල අකුරු**. Choose **FM Fonts** or **ISI Fonts**. Click **New text layer** and apply a matching installed font to the layer.
+[Illustrator setup and build instructions](Akuru-Illustrator/README.md) · [Illustrator source](Akuru-Illustrator/)
 
-For an active Type edit, place the cursor between words or highlight text on the canvas. Wait for **Type cursor active · Synced**, then choose **Update current**. Selecting part of the preview lets you insert just that part. Live insertion uses the Windows clipboard.
+## Photoshop
 
-## Which font do I need?
+Requires Photoshop 2020 or later with classic CEP extensions. Live cursor editing also requires [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+
+1. Restart Photoshop and open **Window → Extensions (Legacy) → Akuru**. In Photoshop 2020, look under **Extensions**.
+2. Open a document. Type `aayuboowan` in Singlish mode and check the preview for **ආයුබෝවන්**.
+3. Choose **FM Fonts** or **ISI Fonts**, then click **New text layer**. Apply a matching font to the layer.
+
+To insert or replace text, place the Type cursor between words or highlight text on the canvas. Wait for **Type cursor active · Synced** and click **Update current**. This action uses the Windows clipboard.
+
+[Photoshop typing reference and troubleshooting](Akuru-Windows/README.md) · [PDF guide](output/pdf/Akuru-Guide.pdf) · [ZIP with guide](https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-1.5.1-Windows.zip) · [Photoshop source](Akuru-Windows/)
+
+## Fonts and previews in both apps
+
+**Neither installer includes or downloads fonts.** Install a compatible font you have permission to use, then restart the Adobe app.
 
 <p>
   <img src="docs/fm-preview.png" width="31%" alt="FM output with installed FM Malithi">
@@ -36,20 +51,14 @@ For an active Type edit, place the cursor between words or highlight text on the
   <img src="docs/unicode-preview.png" width="31%" alt="ISI output with a Unicode preview when the ISI font is missing">
 </p>
 
-| Output | Preview in Akuru | Font to apply in Photoshop |
+| Output | Preview in Akuru | Font to apply in either app |
 | --- | --- | --- |
 | FM Fonts (default) | FM Malithi, another recognized FM font or Unicode | A compatible FM font, such as FM Malithi or FM Abhaya |
 | ISI Fonts | Isi Agni, another recognized ISI font or Unicode | A compatible ISI font, such as Isi Agni |
 
-**Unicode preview** keeps the words readable if Akuru cannot load a matching local font. Copy, Update current and New text layer still send the selected FM or ISI codes. If the canvas shows Latin letters or symbols, check the layer font. The preview face can differ from the final design.
+If Akuru cannot find a compatible local font, **Unicode preview** keeps the text readable. Copy and text actions still send the selected FM or ISI codes. If your document shows Latin letters or symbols, select the text and apply a font from the matching family.
 
-Install fonts you have permission to use in Windows, then restart Photoshop. Akuru never installs, downloads or bundles fonts. Upgrading removes older bundled previews from the extension folder and leaves Windows fonts alone.
-
-## Compatibility
-
-- Windows x64, Photoshop 2020 (21.0) or later with classic CEP extensions enabled and [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) for live cursor editing. This Windows edition uses CEP despite the historical repository name.
-- The dock has been used with Photoshop 24.2 on a single display at 125% scaling. Other versions and mixed display scales remain unverified.
-- Singlish uses local rules and a word list. Proofread before printing, especially when using unusual characters or fonts. Keep English on a separate text layer.
+Both panels let you select just part of the preview for inline insertion. Keep English in a separate text object or layer, and proofread Singlish conversions before printing.
 
 ## Project
 
