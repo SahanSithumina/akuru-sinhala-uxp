@@ -1,6 +1,6 @@
 # Akuru Ai 0.2.0 for Windows
 
-Close Illustrator, run Akuru-Ai-Setup.exe and choose Install Akuru. Restart Illustrator 2022 and open Window > Extensions > Akuru Ai. Run the same setup again to repair or remove it. The extension ID is lk.mrgraphic.akuru.illustrator.
+Close Illustrator, run Akuru-Illustrator-Setup.exe and choose Install Akuru. Restart Illustrator 2022 and open Window > Extensions > Akuru Ai. Run the same setup again to repair or remove it. The extension ID is lk.mrgraphic.akuru.illustrator.
 
 Type Singlish or paste Sinhala, choose FM or ISI and click New text. Check that the editable text appears on the active artboard. Apply a matching installed font if needed. No fonts are bundled. Select one unthreaded text object and confirm Update text to replace it. With the Type tool, wait for Cursor synced or Text highlighted and click Insert at cursor or Replace selection. A selection in the preview sends just that part for inline edits. If Illustrator clears the cursor, click in the text again. Live sync tracks the target only. Typing in Akuru does not change the document until you click.
 
