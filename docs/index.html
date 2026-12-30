@@ -24,10 +24,11 @@
   <link rel="icon" type="image/webp" href="akuru-icon.webp">
   <link rel="preload" as="image" href="akuru-icon.webp">
   <link rel="stylesheet" href="site.css?v=5">
-  <link rel="stylesheet" href="motion.css?v=3">
+  <link rel="stylesheet" href="motion.css?v=4">
   <noscript><style>.intro{display:none!important}</style></noscript>
   <script defer src="workspace.js"></script>
-  <script defer src="preview.js"></script>
+  <script defer src="illustrator.js"></script>
+  <script defer src="preview.js?v=2"></script>
   <script defer src="motion.js?v=3"></script>
   <script defer src="engine/singlish.js"></script>
   <script defer src="engine/legacy.js"></script>
@@ -74,7 +75,8 @@
             <a href="#download" class="download-total" title="Windows installers and ZIPs across GitHub releases">
               <svg><use href="#down"/></svg> <strong data-total>92</strong> downloads
             </a>
-            <a class="watch" href="#demo">See Akuru in Photoshop <svg><use href="#arrow"/></svg></a>
+            <a class="watch" href="#demo">Photoshop demo <svg><use href="#arrow"/></svg></a>
+            <a class="watch" href="#illustrator-demo">Illustrator demo <svg><use href="#arrow"/></svg></a>
           </div>
         </div>
         <div class="art" role="img" aria-label="අකුරු" lang="si">
@@ -103,6 +105,18 @@
       <div class="player">
         <canvas id="workspace" width="1440" height="810" role="button" tabindex="0" aria-label="Pause or resume the animated Photoshop example" aria-describedby="transcript"></canvas>
         <details><summary>Read the steps</summary><p id="transcript">Open Window → Extensions (Legacy) → Akuru in Photoshop. With Singlish selected, type <strong>aayuboowan</strong> and check the preview for <span lang="si">ආයුබෝවන්</span>. Choose FM Fonts and click New text layer. Apply FM Malithi if needed. Use the Move tool to drag the greeting into place.</p></details>
+      </div>
+    </section>
+    <section id="illustrator-demo" class="wrap block demo">
+      <div>
+        <div class="label">Illustrator preview</div>
+        <h2>From Singlish<br> to <em>artboard.</em></h2>
+        <p>Type <strong>aayuboowan</strong> in Akuru Ai. Watch <span lang="si">ආයුබෝවන්</span> become an editable headline on a Sri Lankan travel poster.</p>
+        <a class="link" href="#guide/illustrator">View installation guide →</a>
+      </div>
+      <div class="player">
+        <canvas id="ai-workspace" width="1440" height="810" role="button" tabindex="0" aria-label="Pause or resume the animated Illustrator example" aria-describedby="ai-steps"></canvas>
+        <details><summary>Read the steps</summary><p id="ai-steps">In Illustrator, open Window → Extensions → Akuru Ai. Choose Singlish and type <strong>aayuboowan</strong>. With FM Fonts selected, click New text. This example uses FM Malithi installed separately. Use the Selection tool (V) to move the greeting into place.</p></details>
       </div>
     </section>
     <section id="playground" class="wrap block">
@@ -157,7 +171,7 @@
           <p>Built by <strong>M. Sahan Sithumina</strong> <br>for designers who work in Sinhala.</p>
           <a href="https://github.com/SahanSithumina">GitHub ↗</a> &nbsp; &nbsp; <a href="https://www.linkedin.com/in/sahan-sithumina-6202903a8/">LinkedIn ↗</a>
         </div>
-        <div><strong>Product</strong><a href="#download">Download</a><a href="#demo">Photoshop demo</a><a href="#playground">Playground</a><a href="#apps">App guides</a></div>
+        <div><strong>Product</strong><a href="#download">Download</a><a href="#demo">Photoshop demo</a><a href="#illustrator-demo">Illustrator demo</a><a href="#playground">Playground</a><a href="#apps">App guides</a></div>
         <div><strong>Resources</strong><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/releases/download/v1.5.1/Akuru-Guide.pdf">Photoshop PDF ↗</a><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/releases">Releases ↗</a><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/issues">Report an issue ↗</a></div>
       </div>
       <div class="fine"><span class="maker">© 2026 <img src="mrgraphic.webp" width="116" height="27" alt="Mr. Graphic"></span><button id="replay">Replay intro</button><a href="https://github.com/SahanSithumina/akuru-sinhala-uxp/blob/main/PRIVACY.md">Privacy</a><a href="engine/LICENSE.txt">MIT License</a><a href="#top">Back to top ↑</a></div>

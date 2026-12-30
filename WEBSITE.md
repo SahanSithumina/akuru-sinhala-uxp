@@ -50,3 +50,9 @@ The hero image in `docs/akuru.webp` was generated with the built-in image tool u
 The glass glyphs in `docs/ku.webp` and `docs/ru.webp` were generated with the built-in image tool using a shape reference typeset in Noto Sans Sinhala and the existing glass අ artwork. The generation prompt follows.
 
 > Render a matched pair of luxurious iridescent glass chrome Sinhala glyphs on a pure black background in a landscape 2:1 composition. The FIRST image is a precise shape template. Trace the two white Sinhala glyphs කු and රු EXACTLY, with their precise stroke paths, curves, junctions, small hooks, holes, open ends and spacing. The second image of the single purple glass letter is ONLY a material, lighting and style reference. Do not show the glyph in that second image. Recreate the first image's white glyphs as thick rounded dimensional liquid glass chrome sculptures with the second image's rich violet, glowing lilac, dark indigo, mirror silver, peach, and cyan shimmering reflected light and optical dispersion. Highly polished curved edges. Front view. Keep both distinct and fully visible, occupying ~70% of frame height each, centered respectively in the left and right halves of a completely black canvas, with a wide gap of empty pure black in the center for separating them. No shadow, no base, no other text, no border.
+
+### Illustrator walkthrough
+
+The Illustrator example at #illustrator-demo shares the Photoshop canvas player. The workspace and travel poster are drawn in docs/illustrator.js. The panel frames and rendered greeting are captured locally from the Windows build. No FM font file is published.
+
+To refresh docs/ai-panel.webp, build Akuru-Illustrator first. Use Windows with Edge, Playwright and a licensed FM Malithi installed. From the repository root run `node tools/walkthrough/illustrator.cjs`. Verify the input, preview and New text button positions after panel layout changes.

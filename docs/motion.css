@@ -8,7 +8,7 @@
 .demo h2{font-size:clamp(40px,4vw,60px)}
 .player{position:relative;min-width:0}
 .player:before{content:"";position:absolute;inset:-18% -4%;background:radial-gradient(ellipse,#935bf345,transparent 69%);pointer-events:none;z-index:-1}
-#workspace{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#19181c url(photoshop-preview.webp) center/cover;border-radius:17px;border:1px solid #ffffff32;box-shadow:0 24px 58px #0006;cursor:pointer}
+.player canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#19181c url(photoshop-preview.webp) center/cover;border-radius:17px;border:1px solid #ffffff32;box-shadow:0 24px 58px #0006;cursor:pointer}
 .player details{padding:15px 0;border:0}
 .player summary{font-size:14px;color:var(--muted);justify-content:start}
 
@@ -61,8 +61,12 @@
   .pitch{padding-top:38px}
   .art{width:min(85%,390px);margin-top:2px}
   .fine{column-gap:12px}
-  #workspace{border-radius:11px}
+  .player canvas{border-radius:11px}
 }
 @media(prefers-reduced-motion:reduce){
   .intro,#replay{display:none}
 }
+
+#ai-workspace{background:#242424}
+#illustrator-demo .player:before{background:radial-gradient(ellipse,#f7813442,transparent 69%)}
+#illustrator-demo .label,#illustrator-demo em,#illustrator-demo .link{color:#ffb477}

@@ -1,7 +1,7 @@
 // Each tile holds a state of the actual plugin panel, menu, or text layer.
 (() => {
   'use strict';
-  const canvas = document.querySelector('#workspace');
+  function player(canvas,ai) {
   const ctx = canvas.getContext('2d');
   const atlas = new Image();
   const {frames, cursor, drag, drop, text} = workspace;
@@ -22,6 +22,7 @@
     ctx.drawImage(atlas,sx,sy,w,h,x,y,w,h);
   }
   function draw(t) {
+    if(ai) return drawIllustrator(ctx,atlas,t,interpolate,arrow);
     const [zoom,ox,oy]=interpolate(camera,t);
     ctx.setTransform(zoom,0,0,zoom,-ox,-oy);
     tile(frames[0].slice(1));
@@ -82,12 +83,12 @@
   function sync() {
     cancelAnimationFrame(frame);
     last=0;
-    if(visible && !atlas.src) atlas.src='workspace.webp';
+    if(visible && !atlas.src) atlas.src=ai?'ai-panel.webp':'workspace.webp';
     if(visible && loaded && !paused && !document.hidden && !dialog.open && intro.hidden) {
       frame=requestAnimationFrame(tick);
     }
   }
-  atlas.onload=()=>{ loaded=true; sync(); };
+  atlas.onload=()=>{ loaded=true; draw(paused?12:.35); sync(); };
   function toggle(){ paused=!paused; sync(); }
   canvas.onclick=toggle;
   canvas.onkeydown=e=>{
@@ -97,11 +98,14 @@
   observer.observe(dialog,{attributes:true,attributeFilter:['open']});
   observer.observe(intro,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',sync);
-  reduce.addEventListener('change',()=>{paused=reduce.matches; sync();});
+  reduce.addEventListener('change',()=>{paused=reduce.matches; if(paused && loaded) draw(12); sync();});
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{
       visible=entry.intersectionRatio>=.25;
       sync();
     },{threshold:[0,.25]}).observe(canvas);
   } else { visible=true; sync(); }
+  }
+  player(document.querySelector('#workspace'),false);
+  player(document.querySelector('#ai-workspace'),true);
 })();
